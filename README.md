@@ -155,15 +155,13 @@ Configuration is managed through environment variables without exposing secrets 
 - CORS: Configured origins for frontend-backend communication
 - Rate limiting: Requests per minute per endpoint (to be enabled in Phase 1)
 
-## Known Limitations / Technical Debt
+## Technical Debt
 
 Based on the 2026-07-29 technical review:
-- **Critical/High**: API authentication implemented but unused; internal exceptions exposed in responses; health endpoints call missing database method; rate limiting not applied to routes
 - **Medium**: Async routes execute blocking work; nondeterministic identification fallback; unused caching with mis-typed parameters; SQL injection risk in search filters; N+1 workload in filter counts; API contract drift between frontend and backend
 - **Code Quality**: Dead code (unused imports, duplicate clients); debugging statements in production code; inconsistent configuration and validation
 - **Security**: Public `/debug` directory access; lack of constant-time API key comparison
 - **Performance**: Synchronous image analysis per request; non-shared daily quota; inefficient multi-colour filtering
-- **Documentation**: Missing setup guide, environment variables, deployment configuration, API reference
 - **Testing**: Minimal behavioural coverage; missing route tests, authentication tests, contract tests
 
 ## Contributing / Development Direction
