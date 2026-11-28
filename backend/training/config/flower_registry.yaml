@@ -1,0 +1,86 @@
+version: 1
+
+cohorts:
+
+  1:
+    orders:
+      Asparagales:
+        flowers: []
+
+      Liliales:
+        flowers: []
+
+  2:
+    orders:
+      Poales:
+        flowers: []
+
+      Arecales:
+        flowers: []
+
+      Alismatales:
+        flowers: []
+
+  3:
+    orders:
+      Asterales:
+        flowers: []
+
+  4:
+    orders:
+      Lamiales:
+        flowers: []
+
+      Gentianales:
+        flowers: []
+
+  5:
+    orders:
+      Solanales:
+        flowers: []
+
+      Ericales:
+        flowers: []
+
+      Apiales:
+        flowers: []
+
+  6:
+    orders:
+      Rosales:
+        flowers: []
+
+      Fabales:
+        flowers: []
+
+  7:
+    orders:
+      Malpighiales:
+        flowers: []
+
+      Myrtales:
+        flowers: []
+
+  8:
+    orders:
+      Brassicales:
+        flowers: []
+
+      Sapindales:
+        flowers: []
+
+      Malvales:
+        flowers: []
+
+  9:
+    orders:
+      Magnoliales:
+        flowers: []
+
+      Ranunculales:
+        flowers: []
+
+      Caryophyllales:
+        flowers: []
+
+

@@ -1,0 +1,63 @@
+# CALYX FLOWER MAPPER
+# Experiment configuration
+
+project_name: calyx_flower_mapper
+
+# Keep this configurable.
+# This matches the original CALYX plan; it can be changed later
+# without changing the training script.
+model: yolov8n-seg.pt
+
+task: segment
+
+# First experiment:
+# The model learns only to find the flower itself.
+classes:
+  0: flower
+
+training:
+  epochs: 100
+  image_size: 640
+  batch: 16
+  device: 0
+  workers: 4
+  patience: 20
+
+  project: experiments
+  run_name: flower_mapper_v1
+
+  pretrained: true
+
+  # conservative augmentation for botanical images
+  degrees: 12
+  translate: 0.08
+  scale: 0.20
+  shear: 3
+  perspective: 0.0005
+  fliplr: 0.5
+  flipud: 0.0
+  hsv_h: 0.015
+  hsv_s: 0.30
+  hsv_v: 0.20
+
+annotation:
+  # Small value preserves fine flower edges.
+  polygon_epsilon_ratio: 0.0025
+
+  # Ignore tiny mask fragments.
+  min_component_area: 200
+
+  # Pixels >= this value are treated as foreground.
+  mask_threshold: 127
+
+dataset:
+  # Eventually:
+  # 21 anchor flowers
+  # then 63 flowers
+  initial_anchor_flowers: 21
+  final_anchor_flowers: 63
+
+  # Important:
+  # splits should be by flower/species identity,
+  # not randomly by photograph.
+  split_by_flower: true
